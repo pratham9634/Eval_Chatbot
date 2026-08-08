@@ -1,0 +1,5 @@
+# Ignore all JSON reports in this folder
+*.json
+# Except this .gitignore and .gitkeep
+!.gitignore
+!.gitkeep

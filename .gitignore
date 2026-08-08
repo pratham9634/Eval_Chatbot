@@ -1,0 +1,34 @@
+# Environment variables & secrets (CRITICAL: Do not commit)
+.env
+.env.local
+.env.*.local
+
+# Python files & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend/venv/
+backend/env/
+venv/
+env/
+.venv/
+
+# Node & Frontend dependencies & builds
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+dist-ssr/
+.npm/
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

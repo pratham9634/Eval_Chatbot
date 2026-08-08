@@ -1,0 +1,44 @@
+# Docker Compose orchestration configuration for the Chatbot Evaluation Platform.
+# This setup spins up both the FastAPI backend service and the Vite-based React frontend service,
+# establishing local network connectivity and volume mapping for persistent reports/questions.
+
+services:
+  # FastAPI backend application service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      # Exposes the FastAPI backend REST API on host port 8000
+      - "8000:8000"
+    volumes:
+      # Mounts the local reports directory to persist generated JSON reports and PDF files
+      - ./backend/reports:/app/reports
+      # Mounts the question bank directory containing pre-defined test files (JSON)
+      - ./backend/question_bank:/app/question_bank
+    env_file:
+      # Loads default environment configuration variables from .env
+      - .env
+    environment:
+      # OpenAI API Credentials for the LLM evaluation judge
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      # Targeted Chatbot URL endpoint for the evaluated response generator
+      - SOP_CHATBOT_URL=${SOP_CHATBOT_URL}
+      # The LLM model utilized by the LLM judge (defaults to gpt-4o-mini)
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+
+  # Vite React frontend application service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      # Exposes the frontend Vite development server on host port 5173
+      - "5173:5173"
+    environment:
+      # Directs the frontend to connect to the backend container API endpoint
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      # Ensures the backend service starts before booting the frontend container
+      - backend
+
